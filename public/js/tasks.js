@@ -53,9 +53,9 @@ async function confirmDelete(button) {
         setTimeout(() => {
             modal.classList.remove("open");
             document
-                .querySelector(`tbody button[data-id="${id}"]`)
-                ?.closest("tr")
-                .remove();
+                .querySelector(`#tasks-grid button[data-id="${id}"]`)
+                ?.closest(".task-card")
+                ?.remove();
         }, 1000);
     } catch (err) {
         console.log("Error", err);
@@ -93,28 +93,28 @@ async function searchTasks() {
         if (!response.ok) throw new Error("Failed to load tasks");
 
         const tasks = await response.json();
-        renderTable(tasks);
+        renderTaskCards(tasks);
     } catch (err) {
         console.log("Error occurred");
     }
 }
 
-function renderTable(tasks) {
-    const tbody = document.querySelector("table tbody");
-    tbody.innerHTML = "";
+function renderTaskCards(tasks) {
+    const grid = document.getElementById("tasks-grid");
+    grid.innerHTML = "";
 
     // Empty state
     if (tasks.length === 0) {
-        tbody.innerHTML = `
-           <tr>
-               <td colspan="4">
-                   <div class="empty-state">
-                       <h3>No tasks found</h3>
-                       <p>Try a different search term.</p>
-                   </div>
-               </td>
-           </tr>
-       `;
+        grid.innerHTML = `
+            <div class="col-span-full rounded-lg border border-gray-200 bg-white p-8 text-center">
+                <h3 class="text-lg font-semibold text-gray-800">
+                    No tasks found
+                </h3>
+                <p class="mt-2 text-sm text-gray-500">
+                    Try a different search term.
+                </p>
+            </div>
+        `;
         return;
     }
 
@@ -122,26 +122,61 @@ function renderTable(tasks) {
         const statusLabel = formatStatus(task.status);
         const dueDate = task.due_date ? formatDate(task.due_date) : "Not set";
 
-        const row = document.createElement("tr");
-        row.innerHTML = `
-           <td><strong>${escapeHtml(task.title)}</strong></td>
-           <td>
-               <span class="badge badge-${escapeHtml(task.status)}">
-                   ${escapeHtml(statusLabel)}
-               </span>
-           </td>
-           <td>${dueDate}</td>
-           <td>
-               <div class="actions">
-                   <a href="/tasks/${task.id}" class="btn btn-outline">View</a>
-                   <a href="/tasks/${task.id}/edit" class="btn btn-secondary">Edit</a>
-                   <button class="btn btn-danger" data-id="${task.id}" onclick="openDeleteConfirmation(this)">
-                       Delete
-                   </button>
-               </div>
-           </td>
-       `;
-        tbody.appendChild(row);
+        const statusClasses = {
+            pending: "bg-yellow-100 text-yellow-800",
+            in_progress: "bg-blue-100 text-blue-800",
+            completed: "bg-green-100 text-green-800",
+        };
+
+        const card = document.createElement("div");
+
+        card.className =
+            "task-card flex h-full flex-col rounded-lg border border-gray-200 bg-white p-5 shadow-sm";
+
+        card.innerHTML = `
+            <div class="mb-3">
+                <h3 class="text-lg font-semibold text-gray-900">
+                    ${escapeHtml(task.title)}
+                </h3>
+            </div>
+
+            <p class="mb-4 flex-1 text-sm text-gray-600">
+                ${escapeHtml(task.description)}
+            </p>
+
+            <div class="mb-4 flex items-center justify-between">
+                <span class="rounded-full px-3 py-1 text-xs font-medium ${
+                    statusClasses[task.status] ?? "bg-gray-100 text-gray-800"
+                }">
+                    ${escapeHtml(statusLabel)}
+                </span>
+
+                <span class="text-sm text-gray-500">
+                    ${escapeHtml(dueDate)}
+                </span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 border-t border-gray-100 pt-4">
+                <a href="/tasks/${encodeURIComponent(task.id)}"
+                    class="rounded bg-gray-100 px-3 py-2 text-sm hover:bg-gray-200">
+                    View
+                </a>
+
+                <a href="/tasks/${encodeURIComponent(task.id)}/edit"
+                    class="rounded bg-blue-600 px-3 py-2 text-sm text-white hover:bg-blue-700">
+                    Edit
+                </a>
+
+                <button type="button"
+                    class="rounded bg-red-600 px-3 py-2 text-sm text-white hover:bg-red-700"
+                    data-id="${escapeHtml(task.id)}"
+                    onclick="openDeleteConfirmation(this)">
+                    Delete
+                </button>
+            </div>
+        `;
+
+        grid.appendChild(card);
     });
 }
 
