@@ -2,7 +2,8 @@
 
     <x-page-header title="Log in" description="Sign in to see your tasks" />
 
-    <div>
+    <div class="bg-white rounded-lg shadow-sm p-6 max-w-md">
+
         <form action="{{ route('login') }}" method="POST">
             @csrf
 

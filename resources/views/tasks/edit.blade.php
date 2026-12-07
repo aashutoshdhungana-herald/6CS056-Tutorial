@@ -4,8 +4,7 @@
         title="Edit Task"
         description="Update the details of your task" />
 
-    <div>
-
+    <div class="bg-white p-6 rounded-lg shadow-sm max-w-2xl">
         <form action="{{ route('tasks.update', $task) }}"
             method="POST">
 
@@ -20,8 +19,9 @@
             <div>
 
                 <label>Description</label>
-
-                <textarea name="description">{{ old('description', $task->description) }}</textarea>
+                <textarea
+                    name="description"
+                    class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('description', $task->description) }}</textarea>
 
                 @error('description')
                 <div>{{ $message }}</div>

@@ -2,7 +2,7 @@
 
     <x-page-header title="Create an account" description="Register to manage your own tasks" />
 
-    <div>
+    <div class="bg-white rounded-lg shadow-sm p-6 max-w-md">
         <form action="{{ route('register') }}" method="POST">
             @csrf
 

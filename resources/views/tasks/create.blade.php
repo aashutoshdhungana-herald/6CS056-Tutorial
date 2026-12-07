@@ -4,10 +4,9 @@
         title="Create Task"
         description="Add a new task to your task manager" />
 
-    <div>
+    <div class="bg-white p-6 rounded-lg shadow-sm max-w-2xl">
 
         <form action="{{ route('tasks.store') }}" method="POST">
-
             @csrf
 
             <x-form.input
@@ -18,8 +17,9 @@
 
                 <label>Description</label>
 
-                <textarea name="description">{{ old('description') }}</textarea>
-
+                <textarea
+                    name="description"
+                    class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('description') }}</textarea>
                 @error('description')
                 <div>{{ $message }}</div>
                 @enderror
@@ -30,7 +30,8 @@
 
                 <label>Status</label>
 
-                <select name="status">
+                <select name="status"
+                    class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
 
                     <option value="pending">Pending</option>
                     <option value="in_progress">In Progress</option>
