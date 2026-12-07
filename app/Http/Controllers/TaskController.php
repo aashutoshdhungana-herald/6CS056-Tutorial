@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
+use App\Http\Resources\TaskResource;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -78,16 +79,39 @@ class TaskController extends Controller
             ->with('success', 'Task updated successfully.');
     }
 
+    public function delete(Task $task)
+    {
+        Gate::authorize("manage-tasks", $task);
+        return view("tasks.partials.delete-confirmation", compact('task'));
+    }
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Task $task)
+    public function destroy(Request $request, Task $task)
     {
         Gate::authorize("manage-tasks", $task);
         $task->delete();
-
+        if ($request->ajax()) {
+            return response()->json(null, 204);
+        }
         return redirect()
             ->route('tasks.index')
             ->with("success", "Task deleted successfully.");
+    }
+
+    public function search(Request $request)
+    {
+        $user = $request->user();
+
+        $query = $user->is_admin() ? Task::query() :
+            $user->tasks();
+
+        if ($request->filled('search')) {
+            $search_term = $request->input("search");
+            $query->where("title", "like", "%{$search_term}%");
+        }
+
+        $tasks = $query->latest()->get();
+        return $tasks;
     }
 }
