@@ -7,22 +7,22 @@
 
     <title>{{ $title ?? 'Task Manager' }}</title>
 
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <!--    <link rel="stylesheet" href="{{ asset('css/app.css') }}">-->
 </head>
 
 <body>
 
-    <div class="app-layout">
+    <div>
 
         <x-navigation />
 
-        <div class="main-content">
+        <div>
 
-            <header class="topbar">
+            <header>
                 Task Management System
             </header>
 
-            <main class="content">
+            <main>
 
                 {{ $slot }}
 

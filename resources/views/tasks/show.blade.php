@@ -3,44 +3,42 @@
     <x-page-header
         title="Task Details"
         description="View information about this task">
-        <a href="{{ route('tasks.edit', $task) }}"
-            class="btn btn-primary">
+        <a href="{{ route('tasks.edit', $task) }}">
             Edit Task
         </a>
     </x-page-header>
 
-    <div class="card">
+    <div>
 
         <h2>{{ $task->title }}</h2>
 
-        <div class="detail-label">Description</div>
+        <div>Description</div>
 
-        <div class="detail-value">
+        <div>
             {{ $task->description ?? 'No description provided.' }}
         </div>
 
-        <div class="detail-label">Status</div>
+        <div>Status</div>
 
-        <div class="detail-value">
-            <span class="badge badge-{{ $task->status }}">
+        <div>
+            <span>
                 {{ ucfirst(str_replace('_', ' ', $task->status)) }}
             </span>
         </div>
 
-        <div class="detail-label">Due Date</div>
+        <div>Due Date</div>
 
-        <div class="detail-value">
+        <div>
             {{ $task->due_date?->format('M d, Y') ?? 'Not set' }}
         </div>
 
-        <div class="detail-label">Created At</div>
+        <div>Created At</div>
 
-        <div class="detail-value">
+        <div>
             {{ $task->created_at->format('M d, Y H:i') }}
         </div>
 
-        <a href="{{ route('tasks.index') }}"
-            class="btn btn-secondary">
+        <a href="{{ route('tasks.index') }}">
             Back to Tasks
         </a>
 

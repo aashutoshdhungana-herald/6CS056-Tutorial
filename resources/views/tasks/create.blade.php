@@ -4,7 +4,7 @@
         title="Create Task"
         description="Add a new task to your task manager" />
 
-    <div class="card">
+    <div>
 
         <form action="{{ route('tasks.store') }}" method="POST">
 
@@ -14,24 +14,23 @@
                 label="Task Title"
                 name="title" />
 
-            <div class="form-group">
+            <div>
 
-                <label class="form-label">Description</label>
+                <label>Description</label>
 
-                <textarea name="description"
-                    class="form-control">{{ old('description') }}</textarea>
+                <textarea name="description">{{ old('description') }}</textarea>
 
                 @error('description')
-                <div class="error">{{ $message }}</div>
+                <div>{{ $message }}</div>
                 @enderror
 
             </div>
 
-            <div class="form-group">
+            <div>
 
-                <label class="form-label">Status</label>
+                <label>Status</label>
 
-                <select name="status" class="form-control">
+                <select name="status">
 
                     <option value="pending">Pending</option>
                     <option value="in_progress">In Progress</option>
@@ -40,7 +39,7 @@
                 </select>
 
                 @error('status')
-                <div class="error">{{ $message }}</div>
+                <div>{{ $message }}</div>
                 @enderror
 
             </div>
@@ -54,8 +53,7 @@
                 Save Task
             </x-button>
 
-            <a href="{{ route('tasks.index') }}"
-                class="btn btn-secondary">
+            <a href="{{ route('tasks.index') }}">
                 Cancel
             </a>
 

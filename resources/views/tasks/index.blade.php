@@ -3,8 +3,7 @@
     <x-page-header
         title="All Tasks"
         description="Manage and track your tasks">
-        <a href="{{ route('tasks.create') }}"
-            class="btn btn-primary">
+        <a href="{{ route('tasks.create') }}">
             + Create Task
         </a>
     </x-page-header>
@@ -15,9 +14,9 @@
     </x-alert>
     @endif
 
-    <div class="card">
+    <div>
         <x-searchbar id="task-search" />
-        <div class="table-wrapper">
+        <div>
             <table>
 
                 <thead>
@@ -39,7 +38,7 @@
                         </td>
 
                         <td>
-                            <span class="badge badge-{{ $task->status }}">
+                            <span>
                                 {{ ucfirst(str_replace('_', ' ', $task->status)) }}
                             </span>
                         </td>
@@ -49,18 +48,16 @@
                         </td>
 
                         <td>
-                            <div class="actions">
+                            <div>
 
-                                <a href="{{ route('tasks.show', $task) }}"
-                                    class="btn btn-outline">
+                                <a href="{{ route('tasks.show', $task) }}">
                                     View
                                 </a>
 
-                                <a href="{{ route('tasks.edit', $task) }}"
-                                    class="btn btn-secondary">
+                                <a href="{{ route('tasks.edit', $task) }}">
                                     Edit
                                 </a>
-                                <button class="btn btn-danger" data-id="{{$task->id}}" onclick="openDeleteConfirmation(this)">
+                                <button data-id="{{$task->id}}" onclick="openDeleteConfirmation(this)">
                                     Delete
                                 </button>
 
@@ -72,7 +69,7 @@
 
                     <tr>
                         <td colspan="4">
-                            <div class="empty-state">
+                            <div>
                                 <h3>No tasks found</h3>
                                 <p>Create your first task to get started.</p>
                             </div>

@@ -5,9 +5,9 @@
 'value' => ''
 ])
 
-<div class="form-group">
+<div>
 
-    <label for="{{ $name }}" class="form-label">
+    <label for="{{ $name }}">
         {{ $label }}
     </label>
 
@@ -16,10 +16,10 @@
         name="{{ $name }}"
         id="{{ $name }}"
         value="{{ old($name, $value) }}"
-        {{ $attributes->class(['form-control']) }}>
+        {{ $attributes }}>
 
     @error($name)
-    <div class="error">{{ $message }}</div>
+    <div>{{ $message }}</div>
     @enderror
 
 </div>

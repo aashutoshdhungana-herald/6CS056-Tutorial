@@ -4,7 +4,7 @@
         title="Edit Task"
         description="Update the details of your task" />
 
-    <div class="card">
+    <div>
 
         <form action="{{ route('tasks.update', $task) }}"
             method="POST">
@@ -17,24 +17,23 @@
                 name="title"
                 :value="$task->title" />
 
-            <div class="form-group">
+            <div>
 
-                <label class="form-label">Description</label>
+                <label>Description</label>
 
-                <textarea name="description"
-                    class="form-control">{{ old('description', $task->description) }}</textarea>
+                <textarea name="description">{{ old('description', $task->description) }}</textarea>
 
                 @error('description')
-                <div class="error">{{ $message }}</div>
+                <div>{{ $message }}</div>
                 @enderror
 
             </div>
 
-            <div class="form-group">
+            <div>
 
-                <label class="form-label">Status</label>
+                <label>Status</label>
 
-                <select name="status" class="form-control">
+                <select name="status">
 
                     @foreach([
                     'pending' => 'Pending',
@@ -52,7 +51,7 @@
                 </select>
 
                 @error('status')
-                <div class="error">{{ $message }}</div>
+                <div>{{ $message }}</div>
                 @enderror
 
             </div>
@@ -67,8 +66,7 @@
                 Update Task
             </x-button>
 
-            <a href="{{ route('tasks.index') }}"
-                class="btn btn-secondary">
+            <a href="{{ route('tasks.index') }}">
                 Cancel
             </a>
 

@@ -2,7 +2,7 @@
 
     <x-page-header title="Create an account" description="Register to manage your own tasks" />
 
-    <div class="card">
+    <div>
         <form action="{{ route('register') }}" method="POST">
             @csrf
 
@@ -12,7 +12,7 @@
             <x-form.input label="Confirm Password" name="password_confirmation" type="password" />
 
             <x-button type="submit">Register</x-button>
-            <a href="{{ route('login') }}" class="btn btn-secondary">I already have an account</a>
+            <a href="{{ route('login') }}">I already have an account</a>
         </form>
     </div>
 

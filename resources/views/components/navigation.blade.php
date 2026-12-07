@@ -1,30 +1,28 @@
-<aside class="sidebar">
-    <div class="logo">
+<aside>
+    <div>
         Task Manager
     </div>
     <nav>
         @auth
-        <a href="{{ route('tasks.index') }}"
-            class="nav-link {{ request()->routeIs('tasks.index') ? 'active' : '' }}">
+        <a href="{{ route('tasks.index') }}">
             Tasks
         </a>
 
-        <a href="{{ route('tasks.create') }}"
-            class="nav-link {{ request()->routeIs('tasks.create') ? 'active' : '' }}">
+        <a href="{{ route('tasks.create') }}">
             Create Task
         </a>
 
-        <div class="nav-link">Logged In As: {{ auth()->user()->name }}</div>
+        <div>Logged In As: {{ auth()->user()->name }}</div>
 
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <x-button type="submit" variant="outline">Log out</x-button>
+            <x-button type="submit">Log out</x-button>
         </form>
         @endauth
 
         @guest
-        <a href="{{ route('login') }}" class="nav-link">Log in</a>
-        <a href="{{ route('register') }}" class="nav-link">Register</a>
+        <a href="{{ route('login') }}">Log in</a>
+        <a href="{{ route('register') }}">Register</a>
         @endguest
     </nav>
 

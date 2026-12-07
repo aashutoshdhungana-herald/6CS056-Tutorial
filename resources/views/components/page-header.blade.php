@@ -3,7 +3,7 @@
 'description' => null
 ])
 
-<div class="page-header">
+<div>
     <div>
         <h1>{{ $title }}</h1>
 
