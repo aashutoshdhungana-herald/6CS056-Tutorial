@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    
+    'locationiq' => [
+        'key' => env('LOCATIONIQ_API_KEY'),
+
+        'base_url' => env(
+            'LOCATIONIQ_BASE_URL',
+            'https://us1.locationiq.com/v1'
+        ),
+    ],
+
+
 ];
